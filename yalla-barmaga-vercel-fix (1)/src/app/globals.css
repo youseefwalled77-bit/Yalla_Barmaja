@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f9fc;
+  --panel: #ffffff;
+  --panel2: #eef4fa;
+  --line: #d8e3ee;
+  --brand: #00aeff;
+  --brand-deep: #0084c9;
+  --ink: #03070f;
+  --mut: #5b6b7d;
+  --on-brand: #03070f;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #03070f;
+  --panel: #0a1220;
+  --panel2: #101b2d;
+  --line: #1c2a3d;
+  --brand: #00aeff;
+  --brand-deep: #4cc6ff;
+  --ink: #ffffff;
+  --mut: #93a4b8;
+  --on-brand: #03070f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-branddeep: var(--brand-deep);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-onbrand: var(--on-brand);
+  --font-sans: var(--font-cairo), "Tahoma", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+*,
+::before,
+::after {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+::selection {
+  background: var(--brand);
+  color: #03070f;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand) 7%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.dark .glow {
+  box-shadow: 0 0 36px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+.caret-line::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  margin-inline-start: 3px;
+  vertical-align: text-bottom;
+  background: var(--brand);
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.card-hover {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
