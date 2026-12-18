@@ -1,6 +1,0 @@
-{
-  "indexes": [],
-  "fieldOverrides": [
-    { "collectionGroup": "proof_chunks", "fieldPath": "payload", "indexes": [] }
-  ]
-}
